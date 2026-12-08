@@ -1,0 +1,19 @@
+.nmd-admin h1 img{vertical-align:middle;margin-right:8px}
+.nmd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:18px 0}
+.nmd-card{display:flex;flex-direction:column;gap:4px;padding:18px;background:#111317;color:#ece8e1;border-radius:12px;text-decoration:none;border:1px solid #26292e;transition:transform .2s,border-color .2s}
+.nmd-card:hover{transform:translateY(-2px);border-color:#ff7a1a;color:#fff}
+.nmd-card .dashicons{color:#ff7a1a;font-size:26px;width:26px;height:26px;margin-bottom:6px}
+.nmd-card small{color:#8a9097}
+.nmd-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.nmd-panel{background:#fff;border:1px solid #dcdcde;border-radius:12px;padding:6px 20px 18px}
+.nmd-pills{display:flex;flex-wrap:wrap;gap:6px}
+.nmd-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#f0f0f1;color:#1d2327;text-decoration:none;font-size:12px}
+.nmd-pill.s-new{background:#ffe7d4;color:#8a3a00}.nmd-pill.s-contacted{background:#e0ecff;color:#0b3d91}.nmd-pill.s-quoted{background:#efe4ff;color:#4b2a91}.nmd-pill.s-won{background:#dcf5e3;color:#0c5a26}.nmd-pill.s-lost,.nmd-pill.s-spam{background:#eee;color:#666}
+.nmd-progress .bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}.nmd-progress .bar span{display:block;height:100%;width:0;background:#ff7a1a;transition:width .3s}
+.nmd-progress .status{font-family:monospace;font-size:12px;color:#555}
+.nmd-gallery-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.nmd-gallery-list li{position:relative;width:96px;height:96px;margin:0;cursor:move;border-radius:8px;overflow:hidden;background:#f0f0f1}
+.nmd-gallery-list li img{width:100%;height:100%;object-fit:cover}
+.nmd-gallery-list .nmd-vid{display:flex;align-items:center;justify-content:center;height:100%;font-size:11px;padding:6px;text-align:center}
+.nmd-gallery-list .nmd-remove{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;line-height:20px}
+.nmd-tab[hidden]{display:none}
