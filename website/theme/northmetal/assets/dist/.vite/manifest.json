@@ -1,6 +1,6 @@
 {
-  "_three.module-Cb93mdgW.js": {
-    "file": "js/three.module-Cb93mdgW.js",
+  "_three.module-Bhyx23GB.js": {
+    "file": "js/three.module-Bhyx23GB.js",
     "name": "three.module"
   },
   "node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2": {
@@ -24,25 +24,25 @@
     "src": "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2"
   },
   "src/js/hero-gl.js": {
-    "file": "js/hero-gl-0Sw2JaHz.js",
+    "file": "js/hero-gl-vpuGbNAy.js",
     "name": "hero-gl",
     "src": "src/js/hero-gl.js",
     "isDynamicEntry": true,
     "imports": [
-      "_three.module-Cb93mdgW.js"
+      "_three.module-Bhyx23GB.js"
     ]
   },
   "src/js/matlab-gl.js": {
-    "file": "js/matlab-gl-CDffcauV.js",
+    "file": "js/matlab-gl-C5CahSOv.js",
     "name": "matlab-gl",
     "src": "src/js/matlab-gl.js",
     "isDynamicEntry": true,
     "imports": [
-      "_three.module-Cb93mdgW.js"
+      "_three.module-Bhyx23GB.js"
     ]
   },
   "src/main.js": {
-    "file": "js/main-DCJzwu5X.js",
+    "file": "js/main-BtHKCiYC.js",
     "name": "main",
     "src": "src/main.js",
     "isEntry": true,
@@ -51,7 +51,7 @@
       "src/js/matlab-gl.js"
     ],
     "css": [
-      "assets/main-DGf-RrLf.css"
+      "assets/main-BJfx0_d4.css"
     ],
     "assets": [
       "fonts/archivo-latin-wdth-normal-DY7AcnAa.woff2",

@@ -1,6 +1,6 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshPhysicalMaterial, ExtrudeGeometry, Shape, TorusKnotGeometry, CylinderGeometry,
-  CanvasTexture, RepeatWrapping, PMREMGenerator, Color, DirectionalLight, SRGBColorSpace, ACESFilmicToneMapping, Vector2, Path, Clock,
+  CanvasTexture, RepeatWrapping, PMREMGenerator, Color, DirectionalLight, SRGBColorSpace, ACESFilmicToneMapping, Vector2, Path,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -81,11 +81,10 @@ export function createLab(canvas, state, RM) {
 
   function size() { const w2 = canvas.clientWidth, h2 = canvas.clientHeight; if (!w2) return; r.setSize(w2, h2, false); cam.aspect = w2 / h2; cam.updateProjectionMatrix(); }
   new ResizeObserver(size).observe(canvas); size();
-
-  const clock = new Clock();
+  let last = performance.now();
   r.setAnimationLoop(() => {
+    const now = performance.now(); const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!state.visible) return;
-    const dt = Math.min(0.05, clock.getDelta());
     if (!drag && !RM) { rot.y += 0.25 * dt + vel.x; rot.x += vel.y; vel.multiplyScalar(0.94); }
     rot.x = Math.max(-0.8, Math.min(0.8, rot.x));
     grp.rotation.y += (rot.y - grp.rotation.y) * 0.12;

@@ -1,5 +1,5 @@
 /* ---------- HERO ---------- */
-.hero { position: relative; height: 165vh; }
+.hero { position: relative; height: 165vh; @media (max-width: 900px) { height: 128vh; } }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   background: radial-gradient(120% 90% at 50% 40%, #16181c 0%, #08090a 60%, #050506 100%); }
 .hero-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;

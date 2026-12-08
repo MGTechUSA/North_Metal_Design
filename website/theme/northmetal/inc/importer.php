@@ -41,6 +41,10 @@ function nmd_find_post_exact( $type, $title ) {
 function nmd_ensure_page( $title, $slug, $template = '', $content = '', $parent = 0 ) {
 	$existing = get_page_by_path( $slug );
 	if ( $existing ) {
+		// WordPress ships an unpublished "Privacy Policy" draft: replace it with ours.
+		if ( 'draft' === $existing->post_status && $content ) {
+			wp_update_post( array( 'ID' => $existing->ID, 'post_status' => 'publish', 'post_content' => $content ) );
+		}
 		return (int) $existing->ID;
 	}
 	$id = wp_insert_post(

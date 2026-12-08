@@ -7,6 +7,9 @@
 add_filter(
 	'nmd_remote_image_url',
 	function ( $url ) {
+		if ( isset( $_SERVER['HTTP_X_NMD_REAL'] ) ) {
+			return $url;
+		}
 		static $map = null;
 		if ( null === $map ) {
 			$map = json_decode( (string) file_get_contents( __DIR__ . '/nmd-mock/map.json' ), true );

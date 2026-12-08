@@ -91,6 +91,7 @@ function initDrop(form) {
 }
 
 async function refreshToken(form) {
+  if (window.NMD?.demo) return;
   try {
     const r = await fetch(window.NMD.rest + 'token', { credentials: 'same-origin' });
     const j = await r.json();
@@ -122,6 +123,15 @@ export function initForms() {
       const btn = $('[data-submit]', form);
       btn.classList.add('is-loading');
       status.hidden = true;
+      if (window.NMD?.demo) {
+        // Static preview: no server. Show the real success state without sending anything.
+        await new Promise((r) => setTimeout(r, 700));
+        btn.classList.remove('is-loading');
+        status.hidden = false; status.className = 'form-status ok';
+        status.textContent = 'Preview mode — nothing was sent. On the live site this request goes straight to the shop and you get a confirmation email.';
+        form.classList.add('is-sent');
+        return;
+      }
       try {
         const res = await fetch(window.NMD.rest + 'lead', { method: 'POST', body: new FormData(form), credentials: 'same-origin' });
         const j = await res.json().catch(() => ({}));
