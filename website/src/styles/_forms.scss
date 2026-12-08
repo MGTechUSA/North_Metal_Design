@@ -1,0 +1,52 @@
+/* ---------- Forms ---------- */
+.form { display: grid; gap: 24px; }
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; @media (max-width: 640px) { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 8px; position: relative;
+  &.full { grid-column: 1 / -1; }
+  label { font-size: 14px; font-weight: 500; color: var(--ink-2); abbr { color: var(--arc); text-decoration: none; } }
+  input[type='text'], input[type='email'], input[type='tel'], select, textarea {
+    width: 100%; min-height: 52px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line2); background: #0f1114; color: var(--ink); font-size: 16px;
+    transition: border-color .2s, box-shadow .2s, background .2s; appearance: none;
+    &:hover { border-color: #50555c; }
+    &:focus { outline: none; border-color: var(--arc); box-shadow: 0 0 0 4px #ff7a1a22; background: #121418; }
+    &::placeholder { color: #5d636a; }
+  }
+  select { background-image: linear-gradient(45deg, transparent 50%, var(--steel) 50%), linear-gradient(135deg, var(--steel) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  textarea { resize: vertical; min-height: 140px; line-height: 1.5; }
+  &.check { flex-direction: row; align-items: flex-start; gap: 12px;
+    input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--arc); flex: none; }
+    label { font-weight: 400; } }
+  &.has-error { input, select, textarea { border-color: var(--err); } }
+  .err { color: var(--err); font-size: 13px; }
+}
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line2); background: #121418;
+  &.ok { border-color: var(--ok); color: #bff0d3; } &.bad { border-color: var(--err); color: #ffd0cc; } }
+.form.is-sent > :not(.form-status) { display: none; }
+.form.is-sent .form-status { font: 600 clamp(20px, 2.2vw, 28px)/1.3 var(--display); padding: 40px 32px; border-color: var(--ok);
+  &::before { content: '✓'; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ok); color: #04140b; margin-bottom: 18px; font-size: 26px; } }
+
+.steps-nav { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 4px; counter-reset: s;
+  li { flex: 1; padding: 12px 0 0; border-top: 2px solid var(--line2); color: var(--steel); transition: border-color .4s, color .4s; span { color: inherit; margin-right: 6px; } }
+  li[aria-current='step'], li.done { border-color: var(--arc); color: var(--ink); }
+}
+.no-js .steps-nav { display: none; }
+.fstep { border: 0; margin: 0; padding: 0; min-width: 0;
+  legend { font: 700 clamp(26px, 3vw, 40px)/1.1 var(--display); font-stretch: 112%; letter-spacing: -.02em; margin-bottom: 22px; padding: 0; }
+}
+.js [data-steps] .fstep:not(.is-active) { display: none; }
+.js [data-steps] .fstep.is-active { animation: stepIn .5s var(--ease); }
+@keyframes stepIn { from { opacity: 0; transform: translateX(20px); } }
+.step-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.chips-radio .chip { min-height: 48px; }
+
+.drop { position: relative; display: flex; align-items: center; gap: 18px; padding: 26px; border: 1.5px dashed var(--line2); border-radius: 16px; background: #0f1114; transition: border-color .2s, background .2s;
+  .ico { width: 34px; height: 34px; color: var(--arc); }
+  p { margin: 0; } .u { text-decoration: underline; }
+  input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  &.is-over { border-color: var(--arc); background: #ff7a1a10; }
+}
+.drop-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px;
+  li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #121418; font-size: 14px; .mono { font-size: 11px; } &.bad { color: var(--err); } }
+}
+.cf-turnstile { min-height: 65px; }

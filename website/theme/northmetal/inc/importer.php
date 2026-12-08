@@ -16,6 +16,16 @@ function nmd_seed_data() {
 }
 
 function nmd_find_post( $type, $title ) {
+	foreach ( array_unique( array( $title, esc_html( $title ), wp_specialchars_decode( $title ) ) ) as $t ) {
+		$id = nmd_find_post_exact( $type, $t );
+		if ( $id ) {
+			return $id;
+		}
+	}
+	return 0;
+}
+
+function nmd_find_post_exact( $type, $title ) {
 	$q = get_posts(
 		array(
 			'post_type'      => $type,
@@ -389,8 +399,9 @@ add_action(
 	'after_switch_theme',
 	function () {
 		if ( ! get_option( 'nmd_seeded' ) ) {
-			// Post types must exist before seeding.
-			do_action( 'init' );
+			if ( ! post_type_exists( 'nmd_project' ) ) {
+				nmd_register_types();
+			}
 			nmd_seed_content();
 		}
 		flush_rewrite_rules();

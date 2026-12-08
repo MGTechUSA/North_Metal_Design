@@ -165,7 +165,7 @@ function nmd_schema_graph() {
 			'addressCountry'  => nmd_opt( 'country' ),
 		),
 		'areaServed' => nmd_opt( 'service_area' ),
-		'sameAs'     => array_values( array_filter( array( nmd_opt( 'facebook' ), nmd_opt( 'instagram' ), nmd_opt( 'tiktok' ), nmd_opt( 'youtube' ), nmd_opt( 'linkedin' ), nmd_opt( 'store_url' ) ) ) ),
+		'sameAs'     => array_values( array_filter( array( nmd_opt( 'facebook' ), nmd_opt( 'instagram' ), nmd_opt( 'tiktok' ), nmd_opt( 'threads' ), nmd_opt( 'youtube' ), nmd_opt( 'linkedin' ), nmd_opt( 'store_url' ) ) ) ),
 	);
 	if ( nmd_opt( 'founded' ) ) {
 		$org['foundingDate'] = nmd_opt( 'founded' );

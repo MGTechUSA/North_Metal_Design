@@ -42,10 +42,12 @@ foreach ( $featured as $f ) {
 		<div class="hero-copy wrap">
 			<p class="kicker mono" data-reveal><?php echo esc_html( nmd_opt( 'hero_kicker' ) ); ?></p>
 			<h1 class="hero-title" data-split><?php echo nmd_split_words( nmd_opt( 'hero_title' ) ); // phpcs:ignore ?></h1>
-			<p class="hero-sub" data-reveal><?php echo esc_html( nmd_opt( 'hero_sub' ) ); ?></p>
-			<div class="hero-ctas" data-reveal>
-				<a class="btn hot magnetic" href="<?php echo esc_url( get_post_type_archive_link( 'nmd_project' ) ); ?>">See the work <?php echo nmd_icon( 'arrow' ); // phpcs:ignore ?></a>
-				<a class="btn ghost magnetic" href="<?php echo esc_url( nmd_quote_url() ); ?>">Request a quote</a>
+			<div class="hero-side">
+				<p class="hero-sub" data-reveal><?php echo esc_html( nmd_opt( 'hero_sub' ) ); ?></p>
+				<div class="hero-ctas" data-reveal>
+					<a class="btn hot magnetic" href="<?php echo esc_url( get_post_type_archive_link( 'nmd_project' ) ); ?>">See the work <?php echo nmd_icon( 'arrow' ); // phpcs:ignore ?></a>
+					<a class="btn ghost magnetic" href="<?php echo esc_url( nmd_quote_url() ); ?>">Request a quote</a>
+				</div>
 			</div>
 		</div>
 		<div class="hero-meta mono" aria-hidden="true">
@@ -127,7 +129,7 @@ foreach ( $featured as $f ) {
 					<a href="<?php echo esc_url( get_term_link( $t ) ); ?>" data-cat-img="<?php echo esc_url( $c['src'] ?? '' ); ?>">
 						<span class="mono"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 						<span class="cat-name"><?php echo esc_html( $t->name ); ?></span>
-						<span class="mono cat-count"><?php echo (int) $t->count; ?> <?php echo 1 === (int) $t->count ? 'project' : 'projects'; ?></span>
+						<?php $pc = nmd_term_photo_count( $t->term_id ); ?><span class="mono cat-count"><?php echo (int) $pc; ?> <?php echo 1 === $pc ? 'photo' : 'photos'; ?></span>
 						<?php echo nmd_icon( 'arrow-ul', 'cat-arrow' ); // phpcs:ignore ?>
 					</a>
 				</li>

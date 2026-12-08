@@ -23,7 +23,7 @@ function nmd_defaults() {
 		'state'           => 'TX',
 		'zip'             => '75051',
 		'country'         => 'US',
-		'hours'           => "Mon–Fri · 8:00 AM – 5:00 PM\nSaturday · requests online",
+		'hours'           => "Mon–Fri · 8:00 AM – 5:00 PM\nSaturday · by appointment",
 		'hours_schema'    => 'Mo-Fr 08:00-17:00',
 		'service_area'    => 'Dallas–Fort Worth and Texas',
 		'response_promise'=> 'We reply to every inquiry within one business day.',
@@ -34,6 +34,7 @@ function nmd_defaults() {
 		'facebook'        => 'https://www.facebook.com/northmetaldesignllc',
 		'instagram'       => 'https://www.instagram.com/northmetaldesignllc',
 		'tiktok'          => 'https://www.tiktok.com/@northmetaldesignllc',
+		'threads'         => 'https://www.threads.com/@northmetaldesignllc',
 		'youtube'         => '',
 		'linkedin'        => '',
 		'google_reviews'  => '',
@@ -121,6 +122,7 @@ function nmd_socials() {
 		'instagram'      => 'Instagram',
 		'facebook'       => 'Facebook',
 		'tiktok'         => 'TikTok',
+		'threads'        => 'Threads',
 		'youtube'        => 'YouTube',
 		'linkedin'       => 'LinkedIn',
 		'google_reviews' => 'Google',
@@ -160,6 +162,7 @@ function nmd_icon( $name, $class = '' ) {
 		'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
 		'facebook'  => '<path d="M14 21v-8h3l.5-3.5H14V7.6c0-1 .4-1.7 1.8-1.7h1.8V2.8A24 24 0 0 0 15 2.6c-2.6 0-4.4 1.6-4.4 4.5v2.4H7.7V13h2.9v8"/>',
 		'tiktok'    => '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.4 5 4.6"/>',
+		'threads'   => '<path d="M16.5 11.2c-.3-2.6-2-3.9-4.4-3.9-1.8 0-3.2.8-3.9 2.1M16.5 11.2c-3.6-.6-7 .2-6.8 2.6.2 2 3.4 2.4 5 .9 1.1-1 1.6-2.4 1.8-3.5zm0 0c2.3.9 3 2.9 2.2 4.8C17.6 18.6 15.2 20 12 20c-4.6 0-8-3-8-8s3.4-8 8-8c3.6 0 6.2 1.8 7.3 4.6"/>',
 		'youtube'   => '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
 		'linkedin'  => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
 		'google_reviews' => '<path d="M20 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.5a4 4 0 0 1-1.7 2.6v2.1h2.8c1.6-1.5 2.4-3.7 2.4-6.3z"/><path d="M12 20.5c2.3 0 4.2-.8 5.6-2l-2.8-2.1c-.8.5-1.7.8-2.8.8a4.9 4.9 0 0 1-4.6-3.4H4.5v2.2A8.5 8.5 0 0 0 12 20.5z"/><path d="M7.4 13.8a5 5 0 0 1 0-3.4V8.2H4.5a8.5 8.5 0 0 0 0 7.6z"/><path d="M12 6.9c1.3 0 2.4.4 3.3 1.3l2.5-2.5A8.5 8.5 0 0 0 4.5 8.2l2.9 2.2A4.9 4.9 0 0 1 12 6.9z"/>',
@@ -224,3 +227,19 @@ function nmd_split_words( $text ) {
 function nmd_lines( $text ) {
 	return array_values( array_filter( array_map( 'trim', preg_split( '/\r?\n/', (string) $text ) ) ) );
 }
+
+/**
+ * Collections seeded from the current site are titled "X — Selected Work" in the
+ * admin (clear for editors); the front-end shows just "X".
+ */
+add_filter(
+	'the_title',
+	function ( $title, $id = 0 ) {
+		if ( ! is_admin() && $id && 'nmd_project' === get_post_type( $id ) ) {
+			$title = preg_replace( '/\s+(—|&#8212;)\s+Selected Work$/u', '', $title );
+		}
+		return $title;
+	},
+	10,
+	2
+);

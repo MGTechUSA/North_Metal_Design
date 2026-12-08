@@ -279,3 +279,15 @@ function nmd_categories() {
 	usort( $terms, fn( $a, $b ) => (int) get_term_meta( $a->term_id, '_nmd_order', true ) <=> (int) get_term_meta( $b->term_id, '_nmd_order', true ) );
 	return $terms;
 }
+
+/**
+ * Number of photos in a portfolio category (all projects).
+ */
+function nmd_term_photo_count( $term_id ) {
+	$ids = get_posts( array( 'post_type' => 'nmd_project', 'posts_per_page' => -1, 'fields' => 'ids', 'tax_query' => array( array( 'taxonomy' => 'nmd_category', 'terms' => $term_id ) ) ) );
+	$n   = 0;
+	foreach ( $ids as $id ) {
+		$n += count( nmd_media_items( $id ) );
+	}
+	return $n;
+}

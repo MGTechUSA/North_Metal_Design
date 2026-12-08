@@ -22,9 +22,9 @@ function nmd_labels( $singular, $plural, $female = false ) {
 	);
 }
 
-add_action(
-	'init',
-	function () {
+add_action( 'init', 'nmd_register_types' );
+
+function nmd_register_types() {
 		register_post_type(
 			'nmd_project',
 			array(
@@ -146,8 +146,7 @@ add_action(
 				'menu_icon'           => 'dashicons-email-alt',
 			)
 		);
-	}
-);
+}
 
 /**
  * Lead pipeline statuses.

@@ -63,6 +63,7 @@ function nmd_option_fields() {
 				'instagram'        => array( 'Instagram', 'url' ),
 				'facebook'         => array( 'Facebook', 'url' ),
 				'tiktok'           => array( 'TikTok', 'url' ),
+				'threads'          => array( 'Threads', 'url' ),
 				'youtube'          => array( 'YouTube', 'url' ),
 				'linkedin'         => array( 'LinkedIn', 'url' ),
 				'google_reviews'   => array( 'Perfil de Google Business', 'url' ),
