@@ -1,0 +1,64 @@
+{
+  "_three.module-Bhyx23GB.js": {
+    "file": "js/three.module-Bhyx23GB.js",
+    "name": "three.module"
+  },
+  "node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2": {
+    "file": "fonts/archivo-latin-ext-wdth-normal-7khWdh9v.woff2",
+    "src": "node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2": {
+    "file": "fonts/archivo-latin-wdth-normal-DY7AcnAa.woff2",
+    "src": "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+    "file": "fonts/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "fonts/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2": {
+    "file": "fonts/jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
+    "src": "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2"
+  },
+  "src/js/hero-gl.js": {
+    "file": "js/hero-gl-vpuGbNAy.js",
+    "name": "hero-gl",
+    "src": "src/js/hero-gl.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-Bhyx23GB.js"
+    ]
+  },
+  "src/js/matlab-gl.js": {
+    "file": "js/matlab-gl-C5CahSOv.js",
+    "name": "matlab-gl",
+    "src": "src/js/matlab-gl.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-Bhyx23GB.js"
+    ]
+  },
+  "src/main.js": {
+    "file": "js/main-BtHKCiYC.js",
+    "name": "main",
+    "src": "src/main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/js/hero-gl.js",
+      "src/js/matlab-gl.js"
+    ],
+    "css": [
+      "assets/main-BJfx0_d4.css"
+    ],
+    "assets": [
+      "fonts/archivo-latin-wdth-normal-DY7AcnAa.woff2",
+      "fonts/archivo-latin-ext-wdth-normal-7khWdh9v.woff2",
+      "fonts/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "fonts/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "fonts/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+    ]
+  }
+}
