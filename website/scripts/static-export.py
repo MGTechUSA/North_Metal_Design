@@ -41,6 +41,8 @@ def local_path(url):
 
 
 def rewrite(html):
+    # No server behind the preview: drop REST/oEmbed discovery links.
+    html = re.sub(r'<link[^>]+(oembed|api\.w\.org|EditURI)[^>]*>\n?', '', html)
     html = html.replace(ORIGIN, BASE).replace(ORIGIN.replace('/', '\\/'), BASE.replace('/', '\\/'))
     # Preview mode: forms show their success state without sending anything.
     return html.replace('</body>', '<script>if(window.NMD){NMD.demo=true}</script>\n</body>', 1)
